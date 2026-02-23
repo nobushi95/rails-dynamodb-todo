@@ -77,6 +77,33 @@ bundle exec rake dynamodb:create_tables
 bundle exec rails server
 ```
 
+## テーブルスキーマ
+
+### Todos テーブル
+
+| 項目 | 値 |
+|---|---|
+| テーブル名 | `Todos` |
+| パーティションキー | `id` (String) |
+| ソートキー | なし |
+| 課金モード | PAY_PER_REQUEST (オンデマンド) |
+
+#### 属性一覧
+
+| 属性名 | DynamoDB 型 | Ruby 型 | 説明 |
+|---|---|---|---|
+| `id` | S (String) | `string_attr` | UUID v4。パーティションキー (Hash Key) |
+| `title` | S (String) | `string_attr` | Todo のタイトル |
+| `completed` | BOOL (Boolean) | `boolean_attr` | 完了フラグ。デフォルト `false` |
+| `created_at` | S (String) | `string_attr` | 作成日時 (ISO 8601 形式) |
+
+#### 設計のポイント
+
+- **パーティションキーのみ**のシンプルな設計。ソートキーは使用しない
+- `id` に UUID を使用することでキーの分散性を確保し、ホットパーティションを回避
+- `created_at` を String (ISO 8601) で保存しているのは、DynamoDB にネイティブな日時型がないため。ソート用途には `scan` 後に Ruby 側でソートしている
+- `PAY_PER_REQUEST` (オンデマンドモード) を採用し、プロビジョニング容量の管理を不要にしている。開発・チュートリアル用途に最適
+
 ## ポイント解説
 
 ### ActiveRecord を使わない理由
