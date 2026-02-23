@@ -1,0 +1,10 @@
+<%= form_with(model: todo, url: url, method: method) do |f| %>
+  <div style="margin-bottom: 1rem;">
+    <%= f.label :title, "タイトル", style: "display: block; margin-bottom: 0.5rem; font-weight: bold;" %>
+    <%= f.text_field :title, style: "width: 100%; padding: 0.5rem; font-size: 1rem; border: 1px solid #ccc; border-radius: 4px;", autofocus: true %>
+  </div>
+
+  <div>
+    <%= f.submit style: "padding: 0.5rem 1.5rem; font-size: 1rem; background: #0d6efd; color: white; border: none; border-radius: 4px; cursor: pointer;" %>
+  </div>
+<% end %>

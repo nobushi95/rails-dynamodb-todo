@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>RailsDynamodbTodo</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body style="max-width: 800px; margin: 0 auto; padding: 1rem; font-family: sans-serif;">
+    <% if notice.present? %>
+      <p style="padding: 0.75rem; background: #d1e7dd; color: #0f5132; border-radius: 4px;"><%= notice %></p>
+    <% end %>
+    <% if alert.present? %>
+      <p style="padding: 0.75rem; background: #f8d7da; color: #842029; border-radius: 4px;"><%= alert %></p>
+    <% end %>
+    <%= yield %>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+<h1>Todo を作成</h1>
+
+<%= render "form", todo: @todo, url: todos_path, method: :post %>
+
+<p style="margin-top: 1rem;">
+  <%= link_to "戻る", todos_path %>
+</p>
