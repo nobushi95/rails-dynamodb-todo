@@ -1,7 +1,7 @@
-<%= form_with(model: todo, url: url, method: method) do |f| %>
+<%= form_with(url: url, method: method, scope: :todo) do |f| %>
   <div style="margin-bottom: 1rem;">
     <%= f.label :title, "タイトル", style: "display: block; margin-bottom: 0.5rem; font-weight: bold;" %>
-    <%= f.text_field :title, style: "width: 100%; padding: 0.5rem; font-size: 1rem; border: 1px solid #ccc; border-radius: 4px;", autofocus: true %>
+    <%= f.text_field :title, value: todo.title, style: "width: 100%; padding: 0.5rem; font-size: 1rem; border: 1px solid #ccc; border-radius: 4px;", autofocus: true %>
   </div>
 
   <div>
