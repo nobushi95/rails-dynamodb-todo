@@ -14,6 +14,12 @@ docker compose build
 docker compose up          # http://localhost:3000 でアクセス（テーブル自動作成）
 ```
 
+Docker内でコマンド実行:
+```bash
+docker compose exec web bundle exec rake dynamodb:drop_tables
+docker compose exec web bundle exec rails console
+```
+
 ### ローカル開発
 ```bash
 bundle install
@@ -22,9 +28,9 @@ bundle exec rake dynamodb:create_tables
 bundle exec rails server
 ```
 
-### Rakeタスク
+### Rakeタスク (`lib/tasks/dynamodb.rake`)
 ```bash
-bundle exec rake dynamodb:create_tables   # Todosテーブル作成
+bundle exec rake dynamodb:create_tables   # Todosテーブル作成（既存時はスキップ）
 bundle exec rake dynamodb:drop_tables     # Todosテーブル削除
 ```
 
@@ -47,12 +53,19 @@ ActiveRecordは完全に除外されているため、マイグレーション�
 - `created_at` はDynamoDBにネイティブ日時型がないためISO 8601文字列として保存
 - `all_todos` はscan後にRuby側でソート（大規模データには非効率だがチュートリアル用途では許容）
 - `find_by_id` はDynamoDB query式（`key_condition_expression`）を使用
-- バリデーションはモデルではなくコントローラで手動チェック
+- バリデーションはモデルではなくコントローラで手動チェック（`title.present?`）
 
 ### AWS設定 (`config/initializers/aws.rb`)
 - リージョン: `ap-northeast-1`
 - エンドポイント: 環境変数 `DYNAMODB_ENDPOINT`（デフォルト `http://localhost:8000`）
 - 認証情報: ローカル開発用のダミー値（本番ではIAMロール等が必要）
 
-### ルーティング
-標準RESTfulリソースに加え、`PATCH /todos/:id/toggle` でcompletedフラグを切り替えるカスタムアクションあり。
+### ルーティング (`config/routes.rb`)
+標準RESTfulリソースに加え、`PATCH /todos/:id/toggle` でcompletedフラグを切り替えるカスタムアクションあり。ルートパスは `todos#index`。
+
+### フロントエンド
+Hotwire（Turbo + Stimulus）と importmap-rails を使用。アセットパイプラインは Sprockets。ビューは ERB テンプレート（`app/views/todos/`）とパーシャル `_form.html.erb` で構成。
+
+### Docker構成
+- `bin/docker-entrypoint` が起動時に `rake dynamodb:create_tables` を自動実行
+- DynamoDB Local は `-inMemory` モードで動作するため、コンテナ再起動でデータは消える
