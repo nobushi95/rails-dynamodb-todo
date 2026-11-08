@@ -5,7 +5,7 @@ Docker Compose で環境を一括管理し、DynamoDB の基本的な CRUD 操�
 
 ## 技術スタック
 
-- Ruby 3.3.10 / Rails 7.2
+- Ruby 3.3.13 / Rails 7.2
 - Amazon DynamoDB Local (Docker)
 - aws-record / aws-sdk-dynamodb
 - Docker + Docker Compose
